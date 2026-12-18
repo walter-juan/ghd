@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 
+## [2.0.6-beta06]
+### Fixed
+- Repositories with dots in their name can now be added
+- Repository URLs are now fully validated instead of accepting partial matches
+
 ## [2.0.6-beta05]
 ### Added
 - Test notification button in the notifications screen

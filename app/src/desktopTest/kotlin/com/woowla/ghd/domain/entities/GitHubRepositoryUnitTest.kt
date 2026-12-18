@@ -54,13 +54,31 @@ class GitHubRepositoryUnitTest : StringSpec({
             user@host.xz:path/to/repo.git
             host.xz:path/to/repo.git
             rsync://host.xz/path/to/repo.git/
+            https://github.com/user/project/extra
+            https://github.com/user/project?tab=readme
+            https://notgithub.com/user/project
+            https://github.com/user/.
+            https://github.com/user/..
         """.trimIndent().split("\n")
+    val dottedNameUrls = mapOf(
+        "https://github.com/sunwebgroup/.my-repo" to ".my-repo",
+        "https://github.com/sunwebgroup/.my-repo.git" to ".my-repo",
+        "https://github.com/sunwebgroup/.my-repo/" to ".my-repo",
+        "https://github.com/user/my.project.git" to "my.project",
+        "https://github.com/user/project.git.git" to "project.git",
+    )
 
     validUrlList.forEach { url ->
         "fromUrl should return a GitHubRepository object with valid URL: $url" {
             val repo = Repository.fromUrl(url)
             repo.owner shouldBe "user"
             repo.name shouldBe "project"
+        }
+    }
+
+    dottedNameUrls.forEach { (url, expectedName) ->
+        "fromUrl should support dotted repository names: $url" {
+            Repository.fromUrl(url).name shouldBe expectedName
         }
     }
 
