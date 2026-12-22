@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 ### Security
 
+## [2.0.6-beta07]
+### Changed
+- Use the supported macOS 15 GitHub Actions runner for package builds
+
 ## [2.0.6-beta06]
 ### Fixed
 - Repositories with dots in their name can now be added
